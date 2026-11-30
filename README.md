@@ -184,12 +184,21 @@ Anti-COT** (atau langsung tab kalkulator):
 
 - Pilih preset sekali ketuk (**Fun 50K**, **Audax 100K/200K/300K/400K/600K**
   + COT brevet standar) atau isi target, COT, jam start manual.
-- Mode **OTOMATIS** (default): KM + speed + waktu diambil dari GPS yang sedang
-  merekam — hasil update sendiri (tombol jadi **HITUNG OTOMATIS AKTIF**).
-  Mode **MANUAL**: simulasi pra-gowes, isi 2 dari 3 (KM/speed/waktu).
-- Tiap pos update KM + hitung (verdict AMAN/WASPADA/OVER + pace dibutuhkan +
-  tabel checkpoint). Nyalakan **Timer live** (jadi **Live ON**) agar waktu
-  berjalan sendiri tiap 30 dtk.
+- Mode **OTOMATIS** (default): KM + speed + waktu diambil dari rekaman GPS.
+  Kartu GPS punya tombol **Mulai Rekam / Jeda / Lanjut / Peta** langsung, jadi
+  tidak perlu pindah layar. Hasil dihitung ulang sendiri tanpa menggeser
+  layar; jam start ikut flag-off GPS (termasuk tanggal agar event lewat
+  tengah malam tetap benar) dan COT berjalan dari jam start — termasuk saat
+  berhenti.
+- **Ringkasan tetap** di atas layar selalu menampilkan verdict, jam finis,
+  pace yang dibutuhkan, dan cadangan waktu. Rincian (statistik + checkpoint)
+  ada di bawah isian, jadi update otomatis tidak menggeser kolom yang sedang
+  diketik.
+- Mode **MANUAL**: simulasi pra-gowes, isi 2 dari 3 (KM/speed/waktu) dan hasil
+  terhitung otomatis. Tombol **Ambil dari GPS** menyalin data rekaman, plus
+  **Dari jam start** dan **Timer live** (jadi **Live ON**).
+- Tombol bawah menyesuaikan mode: **SEGARKAN ETA** (GPS live), **HITUNG DARI
+  ISIAN** (otomatis tanpa GPS), atau **HITUNG PREDIKSI** (manual).
 
 ## Troubleshooting (masalah → sebab → obat)
 
@@ -351,9 +360,9 @@ ui/screens/stats_screen.dart → Total + 3 grafik + tren + zona + rekor + streak
 ui/screens/event_screen.dart → Goal + readiness + plan + progres + ETA Anti-COT
                                + impor/preview rute GPX panitia → Jelajah.
 ui/screens/eta_predictor_screen.dart → Kalkulator COT: preset Audax sekali ketuk,
-                               mode **OTOMATIS (GPS live)** / **MANUAL**,
-                               **HITUNG OTOMATIS AKTIF** / HITUNG PREDIKSI,
-                               Timer live + timer 5 dtk auto, panduan 5 langkah.
+                               mode **OTOMATIS (GPS live + kontrol rekam)** /
+                               **MANUAL**, ringkasan tetap (tidak menggeser
+                               layar), rincian di bawah isian, panduan 5 langkah.
 ui/screens/profile_screen.dart → Profil, MaxHR, tema, backup/restore, hapus data.
                                FIX: picker v13 + temp dir (seperti dashboard).
 ui/screens/onboarding_screen.dart → Nama+umur → MaxHR otomatis (220-umur).

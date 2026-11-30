@@ -168,6 +168,16 @@ void main() {
       cotMin: 480,
     );
     expect(done.verdict, EtaVerdict.finished);
+    // Posisi GPS boleh sedikit melewati target (mis. finis terlewat) —
+    // tetap FINIS, bukan error.
+    final over = predictEta(
+      targetKm: 100,
+      currentKm: 105,
+      elapsedMin: 310,
+      cotMin: 480,
+    );
+    expect(over.verdict, EtaVerdict.finished);
+    expect(over.remainingKm, 0);
     final fresh = predictEta(
       targetKm: 100,
       currentKm: 0,
